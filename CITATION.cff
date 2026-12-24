@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the paper."
-title: "Model Privacy: code for anti-distillation attacks and defenses"
+title: "Model Privacy: code for model distillation and anti-distillation"
 type: software
 authors:
   - {family-names: Wang, given-names: Ganghua}
   - {family-names: Yang, given-names: Yuhong}
   - {family-names: Ding, given-names: Jie}
 license: MIT
-keywords: [model privacy, anti-distillation, model stealing, model extraction, knowledge distillation, trustworthy AI]
+keywords: [model privacy, anti-distillation, model distillation, knowledge distillation, teacher-student learning, trustworthy AI]
 preferred-citation:
   type: article
   title: "Model Privacy: A Unified Framework for Understanding Model Stealing Attacks and Defences"

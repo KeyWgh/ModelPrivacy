@@ -21,7 +21,7 @@ def f(x):
     return (2 * x - 1) ** 2
 
 
-def steal(seed, **defense):
+def distill(seed, **defense):
     np.random.seed(seed)
     x_test = np.random.beta(1, 3, 1000)
     a = Attacker("linear", "IID", alg_kwargs=dict(pmax=P, fit_intercept=False),
@@ -33,32 +33,32 @@ def steal(seed, **defense):
 
 
 DISGUISE = dict(defend_method="LR", sigma=SIGMA, p=P)
-errs = [steal(s, **DISGUISE)[1] for s in range(101)]
+errs = [distill(s, **DISGUISE)[1] for s in range(101)]
 seed = int(np.argsort(errs)[50])  # the median run, not the best one
-runs = [steal(seed), steal(seed, **DISGUISE)]
+runs = [distill(seed), distill(seed, **DISGUISE)]
 
 TEXT = {
     "en": dict(
         font="Helvetica Neue", out="demo.gif",
-        title="Model Privacy: anti-distillation in one picture",
-        owner="Your model\nbehind an API", thief="Attacker trains\na copy",
-        q="queries", a="answers", count="{} queries",
-        heads=["No defense", "With Order Disguise"], orig="your model", copy="stolen copy", ans="answers sent",
-        ends=["The copy matches your model", "The copy goes wrong"],
-        t2="The same idea on a BERT hate-speech detector",
-        sub="Accuracy of the stolen copy after 1,000 queries (utility loss up to 0.15)",
-        bars=["Original model", "Copy, no defense", "Copy, random shuffle", "Copy, adaptive misinformation", "Copy, Misleading Shift (ours)"],
+        title="Model Privacy: distillation and anti-distillation",
+        owner="Teacher model", thief="Student model",
+        q="questions", a="answers", count="{} questions",
+        heads=["Original answers", "Answers adjusted by Order Disguise"], orig="teacher", copy="student", ans="answers",
+        ends=["The student matches the teacher", "The student ends up somewhere else"],
+        t2="The same idea with a BERT-based teacher",
+        sub="Hate-speech detection: accuracy after 1,000 questions (utility loss up to 0.15)",
+        bars=["Teacher", "Student, original answers", "Student, random shuffle", "Student, adaptive misinfo.", "Student, Misleading Shift"],
         coin="coin toss", foot="Information Laundering, ICLR 2021 Spotlight   ·   Model Privacy, JRSS-B 2026"),
     "zh": dict(
         font="Hiragino Sans GB", out="demo_zh.gif",
-        title="模型隐私：一张图看懂模型反蒸馏",
-        owner="你的模型\n（只开放接口）", thief="攻击者\n训练复制品",
+        title="模型隐私：一张图看懂蒸馏与反蒸馏",
+        owner="老师模型", thief="学生模型",
         q="提问", a="回答", count="已提问 {} 次",
-        heads=["不设防", "使用 Order Disguise"], orig="你的模型", copy="复制品", ans="返回的回答",
-        ends=["复制品和原模型一样", "复制品学偏了"],
-        t2="同样的思路，用在 BERT 仇恨言论识别模型上",
-        sub="提问 1000 次后，复制品的准确率（效用损失最高 0.15）",
-        bars=["原模型", "复制品：不设防", "复制品：随机打乱", "复制品：自适应误导", "复制品：Misleading Shift（本文）"],
+        heads=["原始回答", "用 Order Disguise 调整后的回答"], orig="老师", copy="学生", ans="回答",
+        ends=["学生和老师一致", "学生偏离了老师"],
+        t2="同样的思路，老师模型换成 BERT",
+        sub="仇恨言论识别：提问 1000 次后的准确率（效用损失最高 0.15）",
+        bars=["老师", "学生：原始回答", "学生：随机打乱", "学生：自适应误导", "学生：Misleading Shift"],
         coin="抛硬币", foot="信息洗涤 ICLR 2021 Spotlight   ·   模型隐私 JRSS-B 2026"),
 }
 # Read from Figure 5 of the JRSS-B paper (1,000 queries, Toxic Comment data, largest utility loss).
@@ -67,7 +67,7 @@ ease = lambda t: 1 - (1 - np.clip(t, 0, 1)) ** 3
 
 
 def scene1(fig, T, t):
-    """t in [0, 1]: queries flow until 0.6, then the copies are drawn."""
+    """t in [0, 1]: questions flow until 0.6, then the students are drawn."""
     top = fig.add_axes([0, 0.62, 1, 0.24]); top.set_xlim(0, 100); top.set_ylim(0, 20); top.axis("off")
     for x, label, c in [(6, T["owner"], OWNER), (72, T["thief"], COPY)]:
         top.add_patch(FancyBboxPatch((x, 3), 22, 14, boxstyle="round,pad=0,rounding_size=1.6", fc="white", ec=c, lw=2))
@@ -89,7 +89,7 @@ def scene1(fig, T, t):
         ax.set_xlim(0, .9); ax.set_ylim(-1.1, 2.6); ax.set_xticks([]); ax.set_yticks([])
         for s in ("top", "right"): ax.spines[s].set_visible(False)
         for s in ("left", "bottom"): ax.spines[s].set_color("#c9c5ba")
-        ax.set_title(T["heads"][i], fontsize=16, color=[COPY, SAFE][i], loc="left", pad=8, weight="bold")
+        ax.set_title(T["heads"][i], fontsize=16, color=[INK, SAFE][i], loc="left", pad=8, weight="bold")
         x, y = att.data
         ax.plot(x[:k], y[:k], "o", ms=5, color=MUTED, alpha=.45, mew=0, label=T["ans"])
         ax.plot(grid, f(grid), color=OWNER, lw=5, alpha=.35, label=T["orig"])
@@ -129,4 +129,4 @@ for T in TEXT.values():
             fig.savefig(f"{d}/{i:04d}.png", facecolor=BG); plt.close(fig)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{d}/%04d.png", "-vf",
                         "split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=none", f"assets/{T['out']}"], check=True)
-print("median error of the copy:", round(errs[seed], 3), "| undefended:", round(runs[0][1], 6))
+print("median error of the student:", round(errs[seed], 3), "| original answers:", round(runs[0][1], 6))

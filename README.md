@@ -1,4 +1,4 @@
-# Model Privacy: a unified framework for anti-distillation
+# Model Privacy: a unified framework for distillation and anti-distillation
 
 [![JRSS-B 2026](https://img.shields.io/badge/JRSS--B-2026-1f4e79)](https://doi.org/10.1093/jrsssb/qkag059)
 [![arXiv](https://img.shields.io/badge/arXiv-2502.15567-b31b1b)](https://arxiv.org/abs/2502.15567)
@@ -6,43 +6,40 @@
 
 **English** · [中文](README_zh.md) · [Overview page](https://jding.org/research/model-privacy)
 
-Anyone who can query a model can collect its answers and train a copy. This is known as model stealing, model extraction or unauthorized distillation. **Model Privacy** is a statistical framework that says what it means to protect a model, measures how well a defense works, and guides the design of stronger ones. This repository is the official code for the paper, with implementations of common attacks and defenses.
+In model distillation, a student model learns from the answers of a teacher model. **Model Privacy** is a statistical framework for a basic question behind it: how do the teacher's answers determine what the student can learn, and how much can that change when the answers are slightly adjusted? The second half of the question is known as anti-distillation. This repository is the official code for the paper.
 
 ## See it work
 
-![Animation: an attacker queries a model and trains a copy, with and without a defense](assets/demo.gif)
+![Animation: a student model learns from a teacher's answers, with and without adjusted answers](assets/demo.gif)
 
-*Someone queries your model through its API and trains a copy on the answers. Undefended, the copy matches your model. With a defense designed by the framework, the same number of queries produces a wrong copy. The curves come from an actual run with 100 queries; the bars show results from the paper.*
+*A student learns from 100 answers of a teacher. With the original answers, it matches the teacher. With answers adjusted by a method from the framework, it ends up somewhere else. The curves come from an actual run; the bars show results from the paper.*
 
 ## The paper
 
 **Model Privacy: A Unified Framework for Understanding Model Stealing Attacks and Defences** · JRSS-B 2026 · [Paper](https://doi.org/10.1093/jrsssb/qkag059) · [arXiv, February 2025](https://arxiv.org/abs/2502.15567)<br>
 Ganghua Wang, Yuhong Yang, Jie Ding<br>
-A statistical theory of attack and defense: how fast an attacker learns, what makes a defense strong, and how to compare defenses fairly. This repository contains its code.
+A statistical theory of both sides: how fast a student learns, how much an adjustment of the answers can change the result, and how to compare methods fairly.
 
-**Earlier work it builds on:** [Information Laundering for Model Privacy](https://arxiv.org/abs/2009.06112) by Xinran Wang, Yu Xiang, Jun Gao and Jie Ding (arXiv, September 2020; ICLR 2021 Spotlight). It treats model protection as an information-theoretic problem and derives the optimal design. Its authors describe it, to the best of their knowledge, as "the first framework to study model privacy in a principled manner."
-
-## Results at a glance
-
-<p align="center"><a href="assets/hate_speech_accuracy.png"><img src="assets/hate_speech_accuracy.png" width="480" alt="Accuracy of the stolen copy under each defense, six settings"></a></p>
-
-*Stealing a BERT-based hate-speech detector. Lower is better for the model owner. With 1,000 queries from the original data and a utility loss of 0.15, Misleading Shift takes the copy from about 83% accuracy to about 52%, close to a coin toss.*
+**Earlier work it builds on:** [Information Laundering for Model Privacy](https://arxiv.org/abs/2009.06112) by Xinran Wang, Yu Xiang, Jun Gao and Jie Ding (arXiv, September 2020; ICLR 2021 Spotlight). Jie Ding's group began working on this question in 2019 and released the paper in 2020. It treats the problem with information theory and derives the optimal design. Its authors describe it, to the best of their knowledge, as "the first framework to study model privacy in a principled manner."
 
 ## What the framework gives you
 
 | Question | Answer in Model Privacy |
 |---|---|
-| How well is my model protected? | **Privacy level**: the error of the best copy the attacker can build |
-| What does protection cost ordinary users? | **Utility loss**: how far the returned answers move from the true ones |
-| Does random noise help? | Rarely. Independent noise often hurts users more than the attacker |
-| What does help? | Perturbations that depend on the queries and are designed around the attack |
+| How much does the student learn? | **Privacy level**: the error of the student. Zero means a perfect copy |
+| What do adjusted answers cost ordinary users? | **Utility loss**: how far the answers move from the original ones |
+| What is the worst case for the student? | The largest privacy level within a given utility loss |
+| Does random noise matter much? | Rarely. The student averages independent noise out |
+| What does matter? | Structured changes that depend on the questions and on how the student learns |
 
-New defenses in the paper:
+New methods in the paper:
 
 - **Order Disguise**, for polynomial regression
 - **Kernel Confusion**, for kernel ridge regression
 - **Misleading Variable Projection**, for high-dimensional penalized regression
 - **Misleading Shift**, for classification, including classifiers built on language models
+
+With a BERT-based hate-speech detector as the teacher and 1,000 questions, Misleading Shift takes the student's accuracy from about 83% to about 52%, close to a coin toss, at a utility loss of 0.15. See the [full results for six settings](assets/hate_speech_accuracy.png).
 
 ## Quick start
 
@@ -53,17 +50,17 @@ pip install numpy scipy scikit-learn matplotlib torch torchvision colorednoise
 PYTHONPATH=. python examples/quickstart.py
 ```
 
-The script steals a small model with 100 queries, 1,000 times over, and prints:
+The script trains a student on 100 answers from a small teacher model, 1,000 times over, and prints:
 
 ```
-Defense                   Utility loss   Privacy level
-No Defense                       0.000           0.000
-IID Noising                      0.249           0.013
-Constant Noising                 0.250           0.250
+Answers                   Utility loss   Privacy level
+Original                         0.000           0.000
+Independent noise                0.249           0.013
+Constant shift                   0.250           0.250
 Order Disguise (ours)            0.250           0.665
 ```
 
-At the same cost to users, random noise leaves the attacker with a nearly perfect copy. Order Disguise is the only defense here whose protection exceeds its cost.
+At the same utility loss, random noise barely affects the student, while Order Disguise moves it far from the teacher. It is the only method here whose effect on the student exceeds its cost to users.
 
 The quick start was tested with Python 3.11, NumPy 2.4, scikit-learn 1.9 and PyTorch 2.16. `requirements.txt` lists the versions used for the paper.
 
@@ -81,44 +78,45 @@ The hate-speech scripts import a helper module, `util.py`, that is not in the re
 
 ## Common questions
 
-**What is anti-distillation?** Anti-distillation means preventing others from training a copy of a model on its answers without permission. The same problem is studied under the names *model stealing*, *model extraction* and, for large language models, *distillation attacks*.
+**What is model distillation?** Training a student model on the answers of a teacher model. It is widely used to build smaller and cheaper models.
 
-**How is model privacy different from data privacy?** Data privacy, including differential privacy, protects the records a model was trained on. Model privacy protects the trained model itself.
+**What is anti-distillation?** Adjusting a teacher's answers so that a student learns less from them, while ordinary users hardly notice. It is also written *antidistillation*, and the literature on *model extraction* studies a closely related problem.
 
-**Can a model behind an API be copied?** Yes, and cheaply. In the paper's hate-speech experiment, a model that cost over $1,000 to train is copied to 90% of its performance for about $10, assuming one cent per query and one cent per human label.
+**How is model privacy different from data privacy?** Data privacy, including differential privacy, concerns the records a model was trained on. Model privacy concerns the trained model itself.
 
-**Does adding random noise stop distillation?** Usually not. Independent noise averages out as the attacker asks more questions. Effective defenses add perturbations that depend on the queries and on how the attacker learns.
+**How efficient is distillation?** In the paper's hate-speech experiment, a student reaches 90% of the performance of a teacher that cost over $1,000 to train, for about $10, counting one cent per question and one cent per human label.
 
-**How do I compare two anti-distillation defenses?** Fix the utility loss, then compare the privacy level. The better defense gives more protection at the same cost to users.
+**How do I compare two anti-distillation methods?** Fix the utility loss, then compare the privacy level.
 
-## Distillation attacks on large language models
+## Large language models and reasoning traces
 
-Frontier models that show extended reasoning traces give away rich token sequences, and those sequences make distillation easier. A defense can act at several points, and Model Privacy describes all of them with the same three quantities: the perturbation, the utility loss and the privacy level.
+Frontier models that show extended reasoning traces give a student rich token sequences to learn from. A teacher can adjust its answers at several points, and the framework describes each with the same quantities.
 
-| Defense | What it changes | Utility loss measures | Privacy level measures |
+| Approach | What is adjusted | Utility loss | Privacy level |
 |---|---|---|---|
-| Output perturbation (this repository) | The returned prediction or class probabilities | Distance from the true answer | Error of the stolen copy |
-| Input and output design (Information Laundering) | Both the query the model sees and the answer it returns | Loss of information for the user | Information leaked about the model |
-| Antidistillation sampling ([Savani et al., NeurIPS 2025](https://arxiv.org/abs/2504.13146)) | The next-token probability distribution, to poison reasoning traces | Drop in the teacher's task performance | Weakness of the distilled student |
+| Information Laundering (2020-09) | Both the question the model sees and the answer it returns | Information lost to the user | Information revealed about the model |
+| Model Privacy (2025-02) | The returned prediction or class probabilities | Distance from the original answer | Error of the student |
+| Antidistillation sampling ([Savani et al.](https://arxiv.org/abs/2504.13146), 2025-04, NeurIPS 2025) | The next-token probability distribution, to poison reasoning traces | Drop in the teacher's task performance | Weakness of the distilled student |
 
-The first row is this repository. The second is earlier work with a shared author, Jie Ding. The last row is our reading of a later method in the framework's terms. The framework's main lesson applies to each: random changes are rarely enough, and strong defenses are designed around how the student learns.
+The last row is our reading of a later method in the framework's terms.
 
-## Where this fits
+## A general framework and specific methods
 
-Work on anti-distillation answers two kinds of question. A *framework* asks what counts as protection, how to measure it and what the best defense looks like. A *method* protects one kind of model in one setting. A framework gives methods a common standard for comparison.
+Most papers on anti-distillation propose a method for a particular setting. Information Laundering and Model Privacy address the questions that come first: what to measure, what the best design is, and what holds for general teachers and students. Specific methods can be analyzed and compared within the framework.
 
-| Date | Work | Kind |
+| Date | Work | Contribution |
 |---|---|---|
-| 2016 | [Tramèr et al.](https://arxiv.org/abs/1609.02943): stealing models through prediction APIs | Attack |
-| 2018-11 | [Chandrasekaran et al.](https://arxiv.org/abs/1811.02054): model extraction and active learning | Formalization of attacks |
-| 2018–2019 | [Lee et al.](https://arxiv.org/abs/1806.00054), [Orekondy et al.](https://arxiv.org/abs/1906.10908): perturbing the answers | Defense methods |
-| 2020-09 | [**Information Laundering**](https://arxiv.org/abs/2009.06112) (ICLR 2021 Spotlight): information-theoretic framework and optimal design | **Defense framework** (Jie Ding and coauthors) |
-| 2025-02 | [**Model Privacy**](https://arxiv.org/abs/2502.15567) (JRSS-B 2026): unified statistical theory of attacks and defenses | **Unified framework** (this repository) |
-| 2025-04 | [Savani et al.](https://arxiv.org/abs/2504.13146): antidistillation sampling for reasoning traces of language models (NeurIPS 2025) | Defense method |
+| 2015 | [Hinton et al.](https://arxiv.org/abs/1503.02531) | Knowledge distillation |
+| 2016 | [Tramèr et al.](https://arxiv.org/abs/1609.02943) | Reproducing a model from its prediction service |
+| 2018-11 | [Chandrasekaran et al.](https://arxiv.org/abs/1811.02054) | Connection with active learning |
+| 2018–2019 | [Lee et al.](https://arxiv.org/abs/1806.00054), [Orekondy et al.](https://arxiv.org/abs/1906.10908) | Methods that adjust a classifier's probabilities |
+| 2020-09 | [**Information Laundering**](https://arxiv.org/abs/2009.06112) (ICLR 2021 Spotlight) | **General framework**: information theory, optimal design |
+| 2025-02 | [**Model Privacy**](https://arxiv.org/abs/2502.15567) (JRSS-B 2026) | **Unified framework**: statistical theory for teacher and student |
+| 2025-04 | [Savani et al.](https://arxiv.org/abs/2504.13146) (NeurIPS 2025) | Sampling method for reasoning traces of language models |
 
 Dates are first arXiv versions, except 2016 (USENIX Security).
 
-**Key terms:** anti-distillation (antidistillation), model privacy, information laundering, model stealing, model extraction, unauthorized knowledge distillation, LLM distillation attack and defense, reasoning traces, privacy–utility tradeoff, trustworthy AI.
+**Key terms:** anti-distillation (antidistillation), model distillation, knowledge distillation, teacher–student learning, model privacy, information laundering, model extraction, LLM distillation, reasoning traces, privacy–utility tradeoff, trustworthy AI.
 
 ## Citation
 
