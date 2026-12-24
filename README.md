@@ -6,7 +6,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11-3776ab?logo=python&logoColor=white)](#quick-start)
 [![PyTorch](https://img.shields.io/badge/PyTorch-ee4c2c?logo=pytorch&logoColor=white)](#quick-start)
-[![GitHub stars](https://img.shields.io/github/stars/KeyWgh/ModelPrivacy?style=flat&logo=github)](https://github.com/KeyWgh/ModelPrivacy/stargazers)
 
 ![anti-distillation](https://img.shields.io/badge/anti--distillation-eef2f6)
 ![model distillation](https://img.shields.io/badge/model_distillation-eef2f6)
@@ -122,7 +121,7 @@ Most papers on anti-distillation propose a method for a particular setting. A ge
 | 2020-09 | [**Information Laundering**](https://arxiv.org/abs/2009.06112) (ICLR 2021 Spotlight) | **General framework**: information theory, optimal design |
 | 2025-02 | [**Model Privacy**](https://arxiv.org/abs/2502.15567) (JRSS-B 2026) | **Unified framework**: statistical theory for teacher and student |
 | 2025-04 | [Savani et al.](https://arxiv.org/abs/2504.13146) (NeurIPS 2025) | Sampling method for reasoning traces of language models |
-| 2026-02 | [Anthropic](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) | Report on large-scale distillation of its models, bringing the topic to wide attention |
+| 2026-02 | Anthropic | Report on large-scale distillation of its models, bringing the topic to wide attention |
 
 Dates are first arXiv versions, except 2016 (USENIX Security) and 2026-02 (company report).
 

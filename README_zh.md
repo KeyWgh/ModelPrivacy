@@ -6,7 +6,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11-3776ab?logo=python&logoColor=white)](#快速上手)
 [![PyTorch](https://img.shields.io/badge/PyTorch-ee4c2c?logo=pytorch&logoColor=white)](#快速上手)
-[![GitHub stars](https://img.shields.io/github/stars/KeyWgh/ModelPrivacy?style=flat&logo=github)](https://github.com/KeyWgh/ModelPrivacy/stargazers)
 
 ![模型反蒸馏](https://img.shields.io/badge/模型反蒸馏-eef2f6)
 ![模型蒸馏](https://img.shields.io/badge/模型蒸馏-eef2f6)
@@ -102,7 +101,7 @@ PYTHONPATH=. python examples/quickstart.py
 | 2020-09 | [**信息洗涤 Information Laundering**](https://arxiv.org/abs/2009.06112)（ICLR 2021 Spotlight） | **通用理论框架**：信息论，最优设计 |
 | 2025-02 | [**模型隐私 Model Privacy**](https://arxiv.org/abs/2502.15567)（JRSS-B 2026） | **统一理论框架**：老师和学生两方的统计理论 |
 | 2025-04 | [Savani 等](https://arxiv.org/abs/2504.13146)（NeurIPS 2025） | 针对语言模型推理过程的采样方法 |
-| 2026-02 | [Anthropic](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) | 发布报告，披露其模型被大规模蒸馏，这个问题受到广泛关注 |
+| 2026-02 | Anthropic | 发布报告，披露其模型被大规模蒸馏，这个问题受到广泛关注 |
 
 时间为 arXiv 首版日期，2016 年一项为 USENIX Security 发表年份，2026 年一项为公司报告。
 
