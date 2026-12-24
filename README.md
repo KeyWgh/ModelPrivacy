@@ -57,6 +57,8 @@ The quick start was tested with Python 3.11, NumPy 2.4, scikit-learn 1.9 and PyT
 | Hate-speech detection | `pretrain.py`, `steal_bert.py` | `sentence_classify.ipynb` | Main 5, 6 |
 | Image classification (MNIST) | `mnist.py` | `mnist.ipynb` | Supp. 11, 12 |
 
+The hate-speech scripts import a helper module, `util.py`, that is not in the repository yet. The saved results are in `sentence_classify.ipynb`.
+
 ## Where this fits
 
 Work on anti-distillation answers two kinds of question. A *framework* asks what counts as protection, how to measure it and what the best defense looks like. A *method* protects one kind of model in one setting. A framework gives methods a common standard for comparison.
