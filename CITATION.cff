@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Model Privacy: code for anti-distillation attacks and defenses"
+type: software
+authors:
+  - {family-names: Wang, given-names: Ganghua}
+  - {family-names: Yang, given-names: Yuhong}
+  - {family-names: Ding, given-names: Jie}
+license: MIT
+keywords: [model privacy, anti-distillation, model stealing, model extraction, knowledge distillation, trustworthy AI]
+preferred-citation:
+  type: article
+  title: "Model Privacy: A Unified Framework for Understanding Model Stealing Attacks and Defences"
+  authors:
+    - {family-names: Wang, given-names: Ganghua}
+    - {family-names: Yang, given-names: Yuhong}
+    - {family-names: Ding, given-names: Jie}
+  journal: "Journal of the Royal Statistical Society Series B: Statistical Methodology"
+  volume: 88
+  issue: 5
+  start: 1515
+  end: 1534
+  year: 2026
+  doi: 10.1093/jrsssb/qkag059
