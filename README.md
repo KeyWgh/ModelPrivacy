@@ -1,7 +1,6 @@
 # Model Privacy: a unified framework for anti-distillation
 
 [![JRSS-B 2026](https://img.shields.io/badge/JRSS--B-2026-1f4e79)](https://doi.org/10.1093/jrsssb/qkag059)
-[![ICLR 2021 Spotlight](https://img.shields.io/badge/ICLR%202021-Spotlight-8b1a1a)](https://openreview.net/forum?id=dyaIRud1zXg)
 [![arXiv](https://img.shields.io/badge/arXiv-2502.15567-b31b1b)](https://arxiv.org/abs/2502.15567)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -15,19 +14,17 @@ Anyone who can query a model can collect its answers and train a copy. This is k
 
 *Someone queries your model through its API and trains a copy on the answers. Undefended, the copy matches your model. With a defense designed by the framework, the same number of queries produces a wrong copy. The curves come from an actual run with 100 queries; the bars show results from the paper.*
 
-## The two papers
+## The paper
 
-**1. Information Laundering for Model Privacy** · ICLR 2021 Spotlight · [arXiv, September 2020](https://arxiv.org/abs/2009.06112)<br>
-Xinran Wang, Yu Xiang, Jun Gao, Jie Ding<br>
-Treats model protection as an information-theoretic problem: adjust both the query and the answer, measure usefulness against leakage, and derive the optimal design. In the authors' words, "to the best of the authors' knowledge, we present the first framework to study model privacy in a principled manner."
-
-**2. Model Privacy: A Unified Framework for Understanding Model Stealing Attacks and Defences** · JRSS-B 2026 · [Paper](https://doi.org/10.1093/jrsssb/qkag059) · [arXiv, February 2025](https://arxiv.org/abs/2502.15567)<br>
+**Model Privacy: A Unified Framework for Understanding Model Stealing Attacks and Defences** · JRSS-B 2026 · [Paper](https://doi.org/10.1093/jrsssb/qkag059) · [arXiv, February 2025](https://arxiv.org/abs/2502.15567)<br>
 Ganghua Wang, Yuhong Yang, Jie Ding<br>
-Develops the idea into a statistical theory of attack and defense: how fast an attacker learns, what makes a defense strong, and how to compare defenses fairly. This repository contains its code.
+A statistical theory of attack and defense: how fast an attacker learns, what makes a defense strong, and how to compare defenses fairly. This repository contains its code.
+
+**Earlier work it builds on:** [Information Laundering for Model Privacy](https://arxiv.org/abs/2009.06112) by Xinran Wang, Yu Xiang, Jun Gao and Jie Ding (arXiv, September 2020; ICLR 2021 Spotlight). It treats model protection as an information-theoretic problem and derives the optimal design. Its authors describe it, to the best of their knowledge, as "the first framework to study model privacy in a principled manner."
 
 ## Results at a glance
 
-![Accuracy of the stolen copy under each defense](assets/hate_speech_accuracy.png)
+<p align="center"><a href="assets/hate_speech_accuracy.png"><img src="assets/hate_speech_accuracy.png" width="480" alt="Accuracy of the stolen copy under each defense, six settings"></a></p>
 
 *Stealing a BERT-based hate-speech detector. Lower is better for the model owner. With 1,000 queries from the original data and a utility loss of 0.15, Misleading Shift takes the copy from about 83% accuracy to about 52%, close to a coin toss.*
 
@@ -104,7 +101,7 @@ Frontier models that show extended reasoning traces give away rich token sequenc
 | Input and output design (Information Laundering) | Both the query the model sees and the answer it returns | Loss of information for the user | Information leaked about the model |
 | Antidistillation sampling ([Savani et al., NeurIPS 2025](https://arxiv.org/abs/2504.13146)) | The next-token probability distribution, to poison reasoning traces | Drop in the teacher's task performance | Weakness of the distilled student |
 
-The first two rows are our work. The last row is our reading of a later method in the framework's terms. The framework's main lesson applies to each: random changes are rarely enough, and strong defenses are designed around how the student learns.
+The first row is this repository. The second is earlier work with a shared author, Jie Ding. The last row is our reading of a later method in the framework's terms. The framework's main lesson applies to each: random changes are rarely enough, and strong defenses are designed around how the student learns.
 
 ## Where this fits
 
@@ -115,8 +112,8 @@ Work on anti-distillation answers two kinds of question. A *framework* asks what
 | 2016 | [Tramèr et al.](https://arxiv.org/abs/1609.02943): stealing models through prediction APIs | Attack |
 | 2018-11 | [Chandrasekaran et al.](https://arxiv.org/abs/1811.02054): model extraction and active learning | Formalization of attacks |
 | 2018–2019 | [Lee et al.](https://arxiv.org/abs/1806.00054), [Orekondy et al.](https://arxiv.org/abs/1906.10908): perturbing the answers | Defense methods |
-| 2020-09 | [**Information Laundering**](https://arxiv.org/abs/2009.06112) (ICLR 2021 Spotlight): information-theoretic framework and optimal design | **Defense framework (ours)** |
-| 2025-02 | [**Model Privacy**](https://arxiv.org/abs/2502.15567) (JRSS-B 2026): unified statistical theory of attacks and defenses | **Unified framework (ours)** |
+| 2020-09 | [**Information Laundering**](https://arxiv.org/abs/2009.06112) (ICLR 2021 Spotlight): information-theoretic framework and optimal design | **Defense framework** (Jie Ding and coauthors) |
+| 2025-02 | [**Model Privacy**](https://arxiv.org/abs/2502.15567) (JRSS-B 2026): unified statistical theory of attacks and defenses | **Unified framework** (this repository) |
 | 2025-04 | [Savani et al.](https://arxiv.org/abs/2504.13146): antidistillation sampling for reasoning traces of language models (NeurIPS 2025) | Defense method |
 
 Dates are first arXiv versions, except 2016 (USENIX Security).
@@ -135,13 +132,6 @@ Dates are first arXiv versions, except 2016 (USENIX Security).
   pages   = {1515--1534},
   year    = {2026},
   doi     = {10.1093/jrsssb/qkag059}
-}
-
-@inproceedings{wang2021information,
-  title     = {Information Laundering for Model Privacy},
-  author    = {Wang, Xinran and Xiang, Yu and Gao, Jun and Ding, Jie},
-  booktitle = {International Conference on Learning Representations},
-  year      = {2021}
 }
 ```
 

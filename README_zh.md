@@ -1,7 +1,6 @@
 # 模型隐私（Model Privacy）：模型反蒸馏的统一理论框架
 
 [![JRSS-B 2026](https://img.shields.io/badge/JRSS--B-2026-1f4e79)](https://doi.org/10.1093/jrsssb/qkag059)
-[![ICLR 2021 Spotlight](https://img.shields.io/badge/ICLR%202021-Spotlight-8b1a1a)](https://openreview.net/forum?id=dyaIRud1zXg)
 [![arXiv](https://img.shields.io/badge/arXiv-2502.15567-b31b1b)](https://arxiv.org/abs/2502.15567)
 
 [English](README.md) · **中文** · [中文介绍页](https://jding.org/zh/model-privacy)
@@ -14,19 +13,17 @@
 
 *有人通过接口向你的模型提问，再用回答训练复制品。不设防时，复制品和原模型一样；用框架设计的防御后，同样的提问次数只能得到一个学偏的复制品。曲线来自一次真实运行（提问 100 次），柱状图是论文里的结果。*
 
-## 两篇核心论文
+## 论文
 
-**1. 信息洗涤（Information Laundering for Model Privacy）** · ICLR 2021 Spotlight · [arXiv，2020 年 9 月](https://arxiv.org/abs/2009.06112)<br>
-Xinran Wang、Yu Xiang、Jun Gao、丁杰（Jie Ding）<br>
-用信息论研究怎样保护模型：同时调整输入和输出，量化“好用”和“泄露”之间的取舍，推导出最优设计。论文中写明，据作者所知，这是第一个系统研究模型隐私的理论框架。
-
-**2. 模型隐私（Model Privacy）** · JRSS-B 2026 · [论文](https://doi.org/10.1093/jrsssb/qkag059) · [arXiv，2025 年 2 月](https://arxiv.org/abs/2502.15567)<br>
+**模型隐私（Model Privacy: A Unified Framework for Understanding Model Stealing Attacks and Defences）** · JRSS-B 2026 · [论文](https://doi.org/10.1093/jrsssb/qkag059) · [arXiv，2025 年 2 月](https://arxiv.org/abs/2502.15567)<br>
 Ganghua Wang、Yuhong Yang、丁杰（Jie Ding）<br>
-把这一思路发展成攻防的统计理论：攻击者学得有多快、什么样的防御算强、不同防御怎样公平比较。本仓库是这篇论文的代码。
+攻防的统计理论：攻击者学得有多快、什么样的防御算强、不同防御怎样公平比较。本仓库是这篇论文的代码。
+
+**前期工作：** [信息洗涤（Information Laundering for Model Privacy）](https://arxiv.org/abs/2009.06112)，作者 Xinran Wang、Yu Xiang、Jun Gao、丁杰（arXiv 2020 年 9 月，ICLR 2021 Spotlight）。它用信息论研究怎样保护模型，并推导出最优设计。论文中写明，据作者所知，这是第一个系统研究模型隐私的理论框架。
 
 ## 主要结果
 
-![不同防御下，复制品的准确率](assets/hate_speech_accuracy.png)
+<p align="center"><a href="assets/hate_speech_accuracy.png"><img src="assets/hate_speech_accuracy.png" width="480" alt="六种设置下，不同防御方法对应的复制品准确率"></a></p>
 
 *窃取一个基于 BERT 的仇恨言论识别模型，准确率越低，说明防得越好。用原始数据提问 1000 次、效用损失为 0.15 时，Misleading Shift 把复制品的准确率从约 83% 压到约 52%，接近抛硬币。*
 
@@ -83,7 +80,7 @@ PYTHONPATH=. python examples/quickstart.py
 | 输入和输出联合设计（信息洗涤） | 模型看到的问题和返回的回答 | 用户损失的信息 | 泄露的模型信息 |
 | 反蒸馏采样（[Savani 等，NeurIPS 2025](https://arxiv.org/abs/2504.13146)） | 下一个词的概率分布，用来“污染”推理过程 | 原模型任务表现的下降 | 蒸馏出的学生模型有多弱 |
 
-前两行是本团队的工作，最后一行是我们用这套框架对一种较晚方法的解读。框架的主要结论对它们都适用：随意改动通常不够，强的防御要针对学生模型的学习方式来设计。
+第一行是本仓库，第二行是丁杰与合作者的前期工作，最后一行是我们用这套框架对一种较晚方法的解读。框架的主要结论对它们都适用：随意改动通常不够，强的防御要针对学生模型的学习方式来设计。
 
 ## 发展脉络
 
@@ -94,8 +91,8 @@ PYTHONPATH=. python examples/quickstart.py
 | 2016 | [Tramèr 等](https://arxiv.org/abs/1609.02943)：通过预测接口窃取模型 | 攻击 |
 | 2018-11 | [Chandrasekaran 等](https://arxiv.org/abs/1811.02054)：模型窃取与主动学习 | 攻击的形式化 |
 | 2018–2019 | [Lee 等](https://arxiv.org/abs/1806.00054)、[Orekondy 等](https://arxiv.org/abs/1906.10908)：扰动回答 | 防御方法 |
-| 2020-09 | [**信息洗涤 Information Laundering**](https://arxiv.org/abs/2009.06112)（ICLR 2021 Spotlight）：信息论框架与最优设计 | **防御的理论框架（本团队）** |
-| 2025-02 | [**模型隐私 Model Privacy**](https://arxiv.org/abs/2502.15567)（JRSS-B 2026）：攻防统一统计理论 | **统一理论框架（本团队）** |
+| 2020-09 | [**信息洗涤 Information Laundering**](https://arxiv.org/abs/2009.06112)（ICLR 2021 Spotlight）：信息论框架与最优设计 | **防御的理论框架**（丁杰与合作者） |
+| 2025-02 | [**模型隐私 Model Privacy**](https://arxiv.org/abs/2502.15567)（JRSS-B 2026）：攻防统一统计理论 | **统一理论框架**（本仓库） |
 | 2025-04 | [Savani 等](https://arxiv.org/abs/2504.13146)：针对语言模型推理过程的反蒸馏采样（NeurIPS 2025） | 防御方法 |
 
 时间为 arXiv 首版日期，2016 年一项为 USENIX Security 发表年份。
