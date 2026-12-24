@@ -2,7 +2,19 @@
 
 [![JRSS-B 2026](https://img.shields.io/badge/JRSS--B-2026-1f4e79)](https://doi.org/10.1093/jrsssb/qkag059)
 [![arXiv](https://img.shields.io/badge/arXiv-2502.15567-b31b1b)](https://arxiv.org/abs/2502.15567)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Project page](https://img.shields.io/badge/Project-page-2f8f57)](https://jding.org/research/model-privacy)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11-3776ab?logo=python&logoColor=white)](#quick-start)
+[![PyTorch](https://img.shields.io/badge/PyTorch-ee4c2c?logo=pytorch&logoColor=white)](#quick-start)
+[![GitHub stars](https://img.shields.io/github/stars/KeyWgh/ModelPrivacy?style=flat&logo=github)](https://github.com/KeyWgh/ModelPrivacy/stargazers)
+
+![anti-distillation](https://img.shields.io/badge/anti--distillation-eef2f6)
+![model distillation](https://img.shields.io/badge/model_distillation-eef2f6)
+![teacher-student learning](https://img.shields.io/badge/teacher--student_learning-eef2f6)
+![model privacy](https://img.shields.io/badge/model_privacy-eef2f6)
+![large language models](https://img.shields.io/badge/large_language_models-eef2f6)
+![trustworthy AI](https://img.shields.io/badge/trustworthy_AI-eef2f6)
+![statistical theory](https://img.shields.io/badge/statistical_theory-eef2f6)
 
 **English** · [中文](README_zh.md) · [Overview page](https://jding.org/research/model-privacy)
 

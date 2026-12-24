@@ -120,7 +120,7 @@ for T in TEXT.values():
     plt.rcParams.update({"font.family": [T["font"], "DejaVu Sans"], "axes.unicode_minus": False})
     with tempfile.TemporaryDirectory() as d:
         for i in range(S1 + S2):
-            fig = plt.figure(figsize=(10, 6), dpi=100, facecolor=BG)
+            fig = plt.figure(figsize=(10, 6), dpi=200, facecolor=BG)
             first = i < S1
             fig.text(0.07, 0.90, T["title"] if first else T["t2"], fontsize=21, color=INK, weight="bold")
             fig.text(0.07, 0.04, T["foot"], fontsize=11, color=MUTED)
@@ -128,5 +128,5 @@ for T in TEXT.values():
             else: scene2(fig, T, (i - S1) / 30)
             fig.savefig(f"{d}/{i:04d}.png", facecolor=BG); plt.close(fig)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{d}/%04d.png", "-vf",
-                        "split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=none", f"assets/{T['out']}"], check=True)
+                        "split[a][b];[a]palettegen=max_colors=200[p];[b][p]paletteuse=dither=none", f"assets/{T['out']}"], check=True)
 print("median error of the student:", round(errs[seed], 3), "| original answers:", round(runs[0][1], 6))
