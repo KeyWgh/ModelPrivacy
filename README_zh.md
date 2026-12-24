@@ -19,8 +19,6 @@
 Ganghua Wang、Yuhong Yang、丁杰（Jie Ding）<br>
 同时刻画老师和学生两方的统计理论：学生学得有多快、调整回答能带来多大变化、不同方法怎样公平比较。
 
-**前期工作：** [信息洗涤（Information Laundering for Model Privacy）](https://arxiv.org/abs/2009.06112)，作者 Xinran Wang、Yu Xiang、Jun Gao、丁杰（arXiv 2020 年 9 月，ICLR 2021 Spotlight）。丁杰团队从 2019 年开始研究这个问题，2020 年率先发布了这一理论框架。它用信息论研究这个问题，并推导出最优设计。论文中写明，据作者所知，这是第一个系统研究模型隐私的理论框架。
-
 ## 这个框架回答什么问题
 
 | 问题 | 模型隐私的回答 |
@@ -73,7 +71,6 @@ PYTHONPATH=. python examples/quickstart.py
 
 | 做法 | 调整什么 | 效用损失 | 隐私水平 |
 |---|---|---|---|
-| 信息洗涤（2020-09） | 模型看到的问题和返回的回答 | 用户损失的信息 | 透露的模型信息 |
 | 模型隐私（2025-02） | 返回的预测值或类别概率 | 与原回答的差距 | 学生的误差 |
 | 反蒸馏采样（[Savani 等](https://arxiv.org/abs/2504.13146)，2025-04，NeurIPS 2025） | 生成推理过程时，下一个词的概率分布 | 老师任务表现的下降 | 学生模型有多弱 |
 
@@ -81,7 +78,7 @@ PYTHONPATH=. python examples/quickstart.py
 
 ## 通用理论框架与具体方法
 
-多数反蒸馏论文针对某一种场景提出具体方法。信息洗涤和模型隐私回答更基础的问题：应该衡量什么，最优的设计是什么，哪些结论对一般的老师和学生都成立。各种具体方法可以放进这个框架来分析和比较。
+多数反蒸馏论文针对某一种场景提出具体方法。通用框架回答更基础的问题：应该衡量什么，最优的设计是什么，哪些结论对一般的老师和学生都成立。模型隐私属于这一类，各种具体方法可以放进来分析和比较。
 
 | 时间 | 工作 | 贡献 |
 |---|---|---|
@@ -92,8 +89,9 @@ PYTHONPATH=. python examples/quickstart.py
 | 2020-09 | [**信息洗涤 Information Laundering**](https://arxiv.org/abs/2009.06112)（ICLR 2021 Spotlight） | **通用理论框架**：信息论，最优设计 |
 | 2025-02 | [**模型隐私 Model Privacy**](https://arxiv.org/abs/2502.15567)（JRSS-B 2026） | **统一理论框架**：老师和学生两方的统计理论 |
 | 2025-04 | [Savani 等](https://arxiv.org/abs/2504.13146)（NeurIPS 2025） | 针对语言模型推理过程的采样方法 |
+| 2026-02 | [Anthropic](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) | 发布报告，披露其模型被大规模蒸馏，这个问题受到广泛关注 |
 
-时间为 arXiv 首版日期，2016 年一项为 USENIX Security 发表年份。
+时间为 arXiv 首版日期，2016 年一项为 USENIX Security 发表年份，2026 年一项为公司报告。
 
 **关键词：** 模型反蒸馏、大模型反蒸馏、模型蒸馏、知识蒸馏、老师学生模型、模型复制、模型隐私、信息洗涤、推理过程、可信 AI。
 

@@ -20,8 +20,6 @@ In model distillation, a student model learns from the answers of a teacher mode
 Ganghua Wang, Yuhong Yang, Jie Ding<br>
 A statistical theory of both sides: how fast a student learns, how much an adjustment of the answers can change the result, and how to compare methods fairly.
 
-**Earlier work it builds on:** [Information Laundering for Model Privacy](https://arxiv.org/abs/2009.06112) by Xinran Wang, Yu Xiang, Jun Gao and Jie Ding (arXiv, September 2020; ICLR 2021 Spotlight). Jie Ding's group began working on this question in 2019 and released the paper in 2020. It treats the problem with information theory and derives the optimal design. Its authors describe it, to the best of their knowledge, as "the first framework to study model privacy in a principled manner."
-
 ## What the framework gives you
 
 | Question | Answer in Model Privacy |
@@ -94,7 +92,6 @@ Frontier models that show extended reasoning traces give a student rich token se
 
 | Approach | What is adjusted | Utility loss | Privacy level |
 |---|---|---|---|
-| Information Laundering (2020-09) | Both the question the model sees and the answer it returns | Information lost to the user | Information revealed about the model |
 | Model Privacy (2025-02) | The returned prediction or class probabilities | Distance from the original answer | Error of the student |
 | Antidistillation sampling ([Savani et al.](https://arxiv.org/abs/2504.13146), 2025-04, NeurIPS 2025) | The next-token probability distribution, to poison reasoning traces | Drop in the teacher's task performance | Weakness of the distilled student |
 
@@ -102,7 +99,7 @@ The last row is our reading of a later method in the framework's terms.
 
 ## A general framework and specific methods
 
-Most papers on anti-distillation propose a method for a particular setting. Information Laundering and Model Privacy address the questions that come first: what to measure, what the best design is, and what holds for general teachers and students. Specific methods can be analyzed and compared within the framework.
+Most papers on anti-distillation propose a method for a particular setting. A general framework addresses the questions that come first: what to measure, what the best design is, and what holds for general teachers and students. Model Privacy is of this kind, and specific methods can be analyzed and compared within it.
 
 | Date | Work | Contribution |
 |---|---|---|
@@ -113,8 +110,9 @@ Most papers on anti-distillation propose a method for a particular setting. Info
 | 2020-09 | [**Information Laundering**](https://arxiv.org/abs/2009.06112) (ICLR 2021 Spotlight) | **General framework**: information theory, optimal design |
 | 2025-02 | [**Model Privacy**](https://arxiv.org/abs/2502.15567) (JRSS-B 2026) | **Unified framework**: statistical theory for teacher and student |
 | 2025-04 | [Savani et al.](https://arxiv.org/abs/2504.13146) (NeurIPS 2025) | Sampling method for reasoning traces of language models |
+| 2026-02 | [Anthropic](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) | Report on large-scale distillation of its models, bringing the topic to wide attention |
 
-Dates are first arXiv versions, except 2016 (USENIX Security).
+Dates are first arXiv versions, except 2016 (USENIX Security) and 2026-02 (company report).
 
 **Key terms:** anti-distillation (antidistillation), model distillation, knowledge distillation, teacher–student learning, model privacy, information laundering, model extraction, LLM distillation, reasoning traces, privacy–utility tradeoff, trustworthy AI.
 

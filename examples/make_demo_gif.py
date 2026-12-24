@@ -48,7 +48,7 @@ TEXT = {
         t2="The same idea with a BERT-based teacher",
         sub="Hate-speech detection: accuracy after 1,000 questions (utility loss up to 0.15)",
         bars=["Teacher", "Student, original answers", "Student, random shuffle", "Student, adaptive misinfo.", "Student, Misleading Shift"],
-        coin="coin toss", foot="Information Laundering, ICLR 2021 Spotlight   ·   Model Privacy, JRSS-B 2026"),
+        coin="coin toss", foot="Wang, Yang and Ding, Model Privacy, JRSS-B 2026"),
     "zh": dict(
         font="Hiragino Sans GB", out="demo_zh.gif",
         title="模型隐私：一张图看懂蒸馏与反蒸馏",
@@ -59,7 +59,7 @@ TEXT = {
         t2="同样的思路，老师模型换成 BERT",
         sub="仇恨言论识别：提问 1000 次后的准确率（效用损失最高 0.15）",
         bars=["老师", "学生：原始回答", "学生：随机打乱", "学生：自适应误导", "学生：Misleading Shift"],
-        coin="抛硬币", foot="信息洗涤 ICLR 2021 Spotlight   ·   模型隐私 JRSS-B 2026"),
+        coin="抛硬币", foot="Wang, Yang, Ding, Model Privacy, JRSS-B 2026"),
 }
 # Read from Figure 5 of the JRSS-B paper (1,000 queries, Toxic Comment data, largest utility loss).
 ACC = [90, 83, 82, 77, 52]
